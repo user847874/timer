@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>js html</title>
+<title>timer</title>
 
 <style>
 .but {
@@ -48,7 +48,7 @@ const elemButton10sec = document.getElementById('button10sec');
 elemButton10sec.addEventListener("click", (event) => {
 
 changeButtonText('play', elemButton10sec);
-playAudio();
+timer(10000, 10);
 
 });
 
@@ -59,7 +59,7 @@ const elemButton10min = document.getElementById('button10min');
 elemButton10min.addEventListener("click", (event) => {
 
 changeButtonText('play', elemButton10min);
-playAudio();
+timer(60000, 10);
 
 });
 
@@ -80,12 +80,26 @@ function changeParagraphText(text) {
 
 //====================================================
 
+function timer(interval, times) {
+  let count = 0;
+
+  const timerId = setInterval(() => {
+   playAudio();
+    count++;
+    if (count >= times) {
+      clearInterval(timerId);
+    }
+  }, interval);
+
+  return timerId;
+}
+
+//====================================================
+
 function playAudio() {
   let timerAudio = document.getElementById('timerAudio');
   timerAudio.play();
 }
-
-
 
 </script>
 
