@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>js html</title>
+
+<style>
+.but {
+  cursor: pointer;
+  font-size: 20px;
+  text-transform: uppercase;
+  border-radius: 21px;
+  border: 2px solid #000000;
+  background-color: #FFFFFF;
+//  width: 130px;
+  height: 40px;
+  margin: 20px;
+  padding-left: 20px;
+  padding-right: 20px;
+  position: relative;
+  z-index:  100;
+}
+.but:hover {
+  background-color: #D3D3D3;
+}
+.but:active {
+  transform: scale(1.1);
+}
+</style>
+
+</head>
+
+<body>
+
+<input id="button10sec" type="button" value="10 sec." class="but">
+
+<input id="button10min" type="button" value="10 min." class="but">
+
+<p id="Paragraph"></p>
+
+
+<script>
+
+const elemButton10sec = document.getElementById('button10sec');
+
+elemButton10sec.addEventListener("click", (event) => {
+
+changeButtonText('play', elemButton10sec);
+
+});
+
+//====================================================
+
+const elemButton10min = document.getElementById('button10min');
+
+elemButton10min.addEventListener("click", (event) => {
+
+changeButtonText('play', elemButton10min);
+
+});
+
+//====================================================
+
+function changeButtonText(newButtonText, elemButton) {
+  elemButton.innerHTML = newButtonText;
+  elemButton.value = newButtonText;
+}
+
+//====================================================
+
+function changeParagraphText(text) {
+  let elmParagraph = document.querySelector("#Paragraph");
+  console.log(elmParagraph);
+  document.getElementById("Paragraph").innerHTML = text;
+}
+
+//====================================================
+
+
+
+
+
+
+</script>
+
+</body>
+</html>
