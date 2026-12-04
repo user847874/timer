@@ -47,8 +47,8 @@ const elemButton10sec = document.getElementById('button10sec');
 
 elemButton10sec.addEventListener("click", (event) => {
 
-changeButtonText('play', elemButton10sec);
-timer(10000, 10);
+changeButtonText('PLAY', elemButton10sec);
+timer10sec(elemButton10sec);
 
 });
 
@@ -58,8 +58,8 @@ const elemButton10min = document.getElementById('button10min');
 
 elemButton10min.addEventListener("click", (event) => {
 
-changeButtonText('play', elemButton10min);
-timer(60000, 10);
+changeButtonText('PLAY', elemButton10min);
+timer10min(elemButton10min);
 
 });
 
@@ -80,26 +80,121 @@ function changeParagraphText(text) {
 
 //====================================================
 
-function timer(interval, times) {
-  let count = 0;
-
-  const timerId = setInterval(() => {
-   playAudio();
-    count++;
-    if (count >= times) {
-      clearInterval(timerId);
-    }
-  }, interval);
-
-  return timerId;
+function playAudio() {
+  let timerAudio = document.getElementById('timerAudio');
+  timerAudio.currentTime = 0;
+  timerAudio.play();
 }
 
 //====================================================
 
-function playAudio() {
-  let timerAudio = document.getElementById('timerAudio');
-  timerAudio.play();
+function timeout(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
+
+//====================================================
+
+async function timer10sec(elemButton) {
+  await timeout(2000);
+  changeButtonText('PLAY 30', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 29', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 28', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 27', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 26', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 25', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 24', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 23', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 22', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 21', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 20', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 19', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 18', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 17', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 16', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 15', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 14', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 13', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 12', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 11', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 10', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 9', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 8', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 7', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 6', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 5', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 4', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 3', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 2', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('PLAY 1', elemButton);
+  playAudio();
+  await timeout(10000);
+  changeButtonText('10 sec', elemButton);
+  playAudio();
+  await timeout(2000);
+  playAudio();
+  await timeout(2000);
+  playAudio();
+}
+
+//====================================================
 
 </script>
 
